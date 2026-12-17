@@ -28,3 +28,12 @@ def profile_dataset(df: pd.DataFrame) -> dict[str, int]:
         'duplicate_rows': get_duplicate_count(df)}
 
     return result
+
+def profile_column(column: pd.Series) -> dict[str, str | int]:
+    result = {
+        'column_name': str(column.name),
+        'data_type': str(column.dtype),
+        'missing_count': int(column.isnull().sum()),
+        'distinct_count': int(column.nunique())
+    }
+    return result

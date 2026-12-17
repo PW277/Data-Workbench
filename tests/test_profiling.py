@@ -1,5 +1,5 @@
 import pandas as pd
-from data_workbench.profiling import profile_dataset
+from data_workbench.profiling import profile_dataset, profile_column
 
 
 def test_profile_dataset():
@@ -56,4 +56,15 @@ def test_profile_empty_dataset():
 
     result = profile_dataset(df)
 
+    assert result == expected
+
+def test_profile_column():
+    column = pd.Series([10, 20, 10, None], name="quantity")
+    expected = {
+        "column_name": "quantity",
+        "data_type": "float64",
+        "missing_count": 1,
+        "distinct_count": 2
+    }
+    result = profile_column(column)
     assert result == expected
