@@ -29,11 +29,31 @@ def profile_dataset(df: pd.DataFrame) -> dict[str, int]:
 
     return result
 
-def profile_column(column: pd.Series) -> dict[str, str | int]:
+def profile_column(column: pd.Series) -> dict[str, str | int | float]:
+    missing_value_count = int(column.isnull().sum())
+    distinct_value_count = int(column.nunique())
+    value_count = len(column)
+    non_missing_count = column.count()
+
+    missing_percentage = (
+        round(float((missing_value_count / value_count) * 100), 2)
+        if value_count
+        else 0.0
+    )
+
+    distinct_percentage = (
+        round(float((distinct_value_count / non_missing_count) * 100), 2)
+        if non_missing_count
+        else 0.0
+    )
+
     result = {
         'column_name': str(column.name),
         'data_type': str(column.dtype),
-        'missing_count': int(column.isnull().sum()),
-        'distinct_count': int(column.nunique())
+        'missing_count': missing_value_count,
+        'distinct_count': distinct_value_count,
+        'value_count': value_count,
+        'missing_percentage': missing_percentage,
+        'distinct_percentage': distinct_percentage
     }
     return result

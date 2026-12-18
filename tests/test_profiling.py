@@ -64,7 +64,21 @@ def test_profile_column():
         "column_name": "quantity",
         "data_type": "float64",
         "missing_count": 1,
-        "distinct_count": 2
+        "distinct_count": 2,
+        "value_count": 4,
+        "missing_percentage": 25.0,
+        "distinct_percentage": 66.67
     }
+
     result = profile_column(column)
+
     assert result == expected
+
+def test_empty_column():
+    column = pd.Series([], name = "quantity", dtype="float64")
+    result = profile_column(column)
+
+
+def test_missing_column_values():
+    column = pd.Series([None, None, None], name="quantity", dtype="float64")
+    result = profile_column(column)
