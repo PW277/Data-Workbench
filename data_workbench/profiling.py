@@ -57,3 +57,12 @@ def profile_column(column: pd.Series) -> dict[str, str | int | float]:
         'distinct_percentage': distinct_percentage
     }
     return result
+
+def profile_all_columns(df: pd.DataFrame) -> list[dict[str, str | int | float]]:
+    result_list = []
+    for _, column in df.items():
+        result_list.append(profile_column(column))
+    return result_list
+
+
+
