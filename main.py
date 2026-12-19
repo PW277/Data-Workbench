@@ -1,5 +1,4 @@
-def main():
-    print("Data Workbench Initialised.")
+from data_workbench.ui import launch_ui
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    launch_ui()
